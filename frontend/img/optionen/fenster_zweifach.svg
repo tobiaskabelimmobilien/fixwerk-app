@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#f5f6f7"/>
+<rect x="0" y="0" width="400" height="256" fill="#eef0ee"/><rect x="96" y="46" width="208" height="150" fill="#cfe6e0"/><rect x="84" y="34" width="232" height="174" fill="none" stroke="#ffffff" stroke-width="16"/><rect x="84" y="34" width="232" height="174" fill="none" stroke="#6b7078" stroke-width="3"/><line x1="200" y1="42" x2="200" y2="200" stroke="#ffffff" stroke-width="10"/><rect x="160" y="222" width="80" height="40" rx="6" fill="#e7f0ee" stroke="#0e5a4a" stroke-width="2"/><rect x="184" y="230" width="8" height="24" fill="#0e5a4a"/><rect x="208" y="230" width="8" height="24" fill="#0e5a4a"/>
+<rect x="12" y="12" width="60" height="26" rx="13" fill="#0e5a4a"/><text x="42.0" y="30" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#fff">620 €</text>
+<rect x="0" y="256" width="400" height="44" fill="#16181d"/>
+<text x="200.0" y="276" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#fff">Kunststofffenster 2-fach verglast</text>
+<text x="200.0" y="292" text-anchor="middle" font-family="Arial" font-size="9" fill="#a5a9b1">Beispiel-Illustration · wird durch eigenes Baustellenfoto ersetzt</text>
+</svg>

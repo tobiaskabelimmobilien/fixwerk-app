@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beispielrechnungen – FIXWERK Hamburg</title>
+  <meta name="description" content="Drei typische Sanierungsobjekte mit vollständiger Beispielkalkulation auf Basis unserer festen Standardpreise.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">FIX<span>WERK</span><small>Hamburg · Systemsanierung</small></a>
+    <button class="nav-toggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    <nav class="main-nav">
+      <a href="index.html">Start</a>
+      <a href="leistungen.html">Leistungen &amp; Preise</a>
+      <a href="referenzen.html" class="active">Beispielrechnungen</a>
+      <a href="kontakt.html">Kontakt</a>
+      <a href="kalkulator.html" class="nav-cta">Kalkulator</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom:56px">
+  <div class="container">
+    <p class="eyebrow">Beispielrechnungen</p>
+    <h1>So rechnet sich unser Standard.</h1>
+    <p class="lead">Drei typische Objekte, wie sie Kapitalanleger im Raum Hamburg kaufen – vollständig durchkalkuliert mit unseren festen Standardpreisen – jeweils Komplettpreise inklusive Arbeitszeit und Material. Die Zahlen entsprechen exakt der Logik des Online-Kalkulators.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div id="beispiele" class="grid grid-3" style="align-items:start"></div>
+    <div class="disclaimer" style="margin-top:36px">Alle Beispielrechnungen sind unverbindliche Schätzungen auf Basis fester Standardpreise, jeweils inkl. Arbeitszeit und Material (angenommene Deckenhöhe: 2,50 m). Ein persönliches Festpreisangebot folgt nach Besichtigung des Objekts.</div>
+  </div>
+</section>
+
+<section class="section section-dark cta-band">
+  <div class="container">
+    <h2>Ihr Objekt sieht anders aus?</h2>
+    <p class="muted">Rechnen Sie es selbst durch – Raum für Raum oder per Grundriss-Upload.</p>
+    <a href="kalkulator.html" class="btn btn-primary">Zum Sanierungskalkulator</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="grid grid-3">
+      <div><h4>FIXWERK Hamburg</h4><p>Systemsanierung für Kapitalanleger.<br>Komplettsanierung zum Festpreis<br>im Raum Hamburg.</p></div>
+      <div><h4>Navigation</h4><a href="leistungen.html">Leistungen &amp; Preise</a><a href="kalkulator.html">Kalkulator</a><a href="referenzen.html">Beispielrechnungen</a><a href="kontakt.html">Kontakt</a></div>
+      <div><h4>Kontakt</h4><p>Tobias Kabel &amp; Alexander Casper<br><a href="mailto:info@fixwerk-hamburg.de">info@fixwerk-hamburg.de</a>Hamburg</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 FIXWERK Hamburg · Alle Preisangaben sind unverbindliche Richtwerte. Verbindliche Festpreise nach Besichtigung. · Impressum · Datenschutz</div>
+  </div>
+</footer>
+
+<script src="js/preise.js"></script>
+<script src="js/site.js"></script>
+<script>
+/* Beispielrechnungen – live aus der zentralen Preistabelle berechnet */
+(function () {
+  const P = PREISE;
+  const posBoden = (qm, art) => [
+    { t: `Boden ${P.boden.optionen[art].label} (${qm} m²)${P.boden.optionen[art].ausgleichInklusive ? " – inkl. Bodenausgleich" : ""}`, s: qm * P.boden.optionen[art].preis },
+    ...(P.boden.optionen[art].aufarbeiten || P.boden.optionen[art].ausgleichInklusive || P.boden.optionen[art].ohneAusgleich ? [] : [{ t: `Bodenausgleich (${qm} m²)`, s: qm * P.bodenausgleich.preis }]),
+  ];
+  const posNass = (qm) => {
+    const wand = P.nasswand.wandFaktor(qm, 2.5); // Annahme: Deckenhöhe 2,50 m
+    return [
+      { t: `Bodenausgleich Nassbereich (${qm} m²)`, s: qm * P.bodenausgleich.preis },
+      { t: `Bodenfliesen hellgrau ${qm >= 8 ? "60 × 60 cm" : "30 × 60 cm"} (${qm} m²)`, s: qm * P.nassboden.preis },
+      { t: `Wandfliesen Weiß (ca. ${wand} m²)`, s: wand * P.nasswand.preis },
+    ];
+  };
+  const st = (kat, key, n = 1, label) => ({ t: `${label || P[kat].optionen[key].label}${n > 1 ? ` (${n}×)` : ""}`, s: n * P[kat].optionen[key].preis });
+  const elektrik = (qm, steck, schalter, leitungen, kasten) => {
+    const pos = [];
+    if (kasten) pos.push({ t: "Neuer Sicherungskasten", s: P.elektrik.sicherungskasten.preis });
+    pos.push({ t: `Steckdosen (${steck}×)`, s: steck * P.elektrik.steckdose.preis });
+    pos.push({ t: `Lichtschalter (${schalter}×)`, s: schalter * P.elektrik.lichtschalter.preis });
+    if (leitungen) pos.push({ t: `Leitungsaustausch (${qm} m², ${steck} Steckdosen)`, s: qm * P.elektrik.leitungenQm.preis + steck * P.elektrik.leitungenSteckdose.preis });
+    return pos;
+  };
+
+  const beispiele = [
+    {
+      name: "2-Zimmer-ETW, 54 m²",
+      ort: "Hamburg-Wandsbek · Stil: Nordisch Hell",
+      desc: "Klassische Vermietungswohnung, Baujahr 1968. Komplettsanierung ohne Leitungsaustausch.",
+      pos: [
+        ...posBoden(38, "vinyl"),
+        ...posNass(4.5),
+        st("waschbecken", "mittel"), st("wc", "wand"), st("dusche", "wanne", 1, "Dusche mit moderner Duschwanne (80 × 80 cm)"), st("duscharmatur", "aufputz"),
+        st("heizkoerper", "klein", 1, "Heizkörper klein (Bad)"),
+        st("heizkoerper", "mittel", 2, "Heizkörper mittel"),
+        st("fenster", "zweifach", 4, "Fenster 2-fach, Weiß (Standardgröße)"),
+        ...elektrik(54, 18, 8, false, true),
+        st("tueren", "glatt", 4, "Glatte weiße Türen"),
+      ],
+    },
+    {
+      name: "3-Zimmer-ETW, 78 m²",
+      ort: "Norderstedt · Stil: Nordisch Hell",
+      desc: "Gehobene Vermietung, Baujahr 1975. Mit komplettem Leitungsaustausch und 3-fach-Verglasung.",
+      pos: [
+        ...posBoden(58, "vinyl"),
+        ...posNass(6),
+        st("waschbecken", "gross"), st("wc", "wand"), st("dusche", "gefliest"), st("duscharmatur", "aufputz"),
+        st("heizkoerper", "klein", 1, "Heizkörper klein (Bad)"),
+        st("heizkoerper", "mittel", 2, "Heizkörper mittel"),
+        st("heizkoerper", "gross", 1, "Heizkörper groß"),
+        st("fenster", "dreifach", 6, "Fenster 3-fach, Anthrazit (Standardgröße)"),
+        ...elektrik(78, 26, 11, true, true),
+        st("tueren", "kassette", 6, "Kassettentüren"),
+      ],
+    },
+    {
+      name: "Reihenhaus, 110 m²",
+      ort: "Pinneberg · Stil: Nordisch Hell",
+      desc: "Kapitalanlage mit Garten, Baujahr 1972. Inklusive Grundinstandsetzung des Außenbereichs (120 m², mittlerer Zustand).",
+      pos: [
+        ...posBoden(82, "vinyl"),
+        ...posBoden(12, "vinylklick"),
+        ...posNass(7),
+        ...posNass(2.5),
+        st("waschbecken", "mittel", 2), st("wc", "wand", 2), st("dusche", "wanne", 1, "Dusche mit moderner Duschwanne (100 × 100 cm)"), st("duscharmatur", "aufputz"),
+        st("heizkoerper", "klein", 2, "Heizkörper klein"),
+        st("heizkoerper", "mittel", 3, "Heizkörper mittel"),
+        st("heizkoerper", "gross", 1, "Heizkörper groß"),
+        st("fenster", "zweifach", 9, "Fenster 2-fach (Standardgröße)"),
+        ...elektrik(110, 34, 15, true, true),
+        st("tueren", "glatt", 8, "Glatte weiße Türen"),
+        { t: "Außenbereich mittel (120 m²)", s: 120 * P.aussen.optionen.mittel.preis },
+      ],
+    },
+  ];
+
+  document.getElementById("beispiele").innerHTML = beispiele.map(b => {
+    const sum = b.pos.reduce((a, p) => a + p.s, 0);
+    return `<div class="card" style="padding:0;overflow:hidden">
+      <div style="background:var(--ink);color:#fff;padding:22px 26px">
+        <h3 style="margin:0">${b.name}</h3>
+        <p class="small" style="color:#a5a9b1;margin-top:4px">${b.ort}</p>
+      </div>
+      <div style="padding:20px 26px">
+        <p class="muted small" style="margin-bottom:14px">${b.desc}</p>
+        ${b.pos.map(p => `<div class="rd-line"><span>${p.t}</span><span>${euro(p.s)}</span></div>`).join("")}
+        <div class="rd-line" style="border-top:2px solid var(--ink);font-weight:800;color:var(--ink);font-size:1.05rem;margin-top:8px">
+          <span>Gesamt</span><span>${euro(sum)}</span>
+        </div>
+        <p class="small muted" style="margin-top:10px">≈ ${euro(sum / parseFloat(b.name.match(/(\d+)\s*m²/)[1]))} pro m² Wohnfläche</p>
+      </div>
+    </div>`;
+  }).join("");
+})();
+</script>
+</body>
+</html>

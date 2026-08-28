@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt – FIXWERK Hamburg</title>
+  <meta name="description" content="Kontaktieren Sie FIXWERK Hamburg – Systemsanierung für Kapitalanleger. Tobias Kabel & Alexander Casper.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">FIX<span>WERK</span><small>Hamburg · Systemsanierung</small></a>
+    <button class="nav-toggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    <nav class="main-nav">
+      <a href="index.html">Start</a>
+      <a href="leistungen.html">Leistungen &amp; Preise</a>
+      <a href="referenzen.html">Beispielrechnungen</a>
+      <a href="kontakt.html" class="active">Kontakt</a>
+      <a href="kalkulator.html" class="nav-cta">Kalkulator</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom:56px">
+  <div class="container">
+    <p class="eyebrow">Kontakt</p>
+    <h1>Sprechen wir über Ihr Objekt.</h1>
+    <p class="lead">Ob vor dem Ankauf oder mit Schlüssel in der Hand – wir melden uns innerhalb eines Werktags zurück.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="align-items:start">
+      <div class="card">
+        <h3>Anfrage senden</h3>
+        <p class="muted small" style="margin-bottom:10px">Tipp: Nutzen Sie den <a href="kalkulator.html">Kalkulator</a> – dort können Sie Ihre Berechnung direkt als Anfrage mitschicken.</p>
+        <form id="kontaktform">
+          <div class="field-row">
+            <div class="field"><label>Name *</label><input type="text" required name="name"></div>
+            <div class="field"><label>Firma</label><input type="text" name="firma"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>E-Mail *</label><input type="email" required name="email"></div>
+            <div class="field"><label>Telefon</label><input type="tel" name="telefon"></div>
+          </div>
+          <div class="field"><label>Ihr Anliegen *</label><textarea rows="5" required name="nachricht" placeholder="Objektart, Lage, Größe, Zeitrahmen …"></textarea></div>
+          <button type="submit" class="btn btn-primary" style="margin-top:16px">Anfrage absenden</button>
+          <div id="kontakt-ok" class="notice-success" style="display:none">Vielen Dank für Ihre Anfrage. Wir melden uns innerhalb eines Werktags bei Ihnen.<br><span class="small muted">Hinweis: In dieser Demo-Version wird noch keine E-Mail versendet – der Formular-Versand wird bei der Inbetriebnahme angebunden.</span></div>
+        </form>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:24px">
+          <h3>FIXWERK Hamburg</h3>
+          <p class="muted">Systemsanierung für Immobilieninvestoren und Kapitalanleger. Bei uns sprechen Sie direkt mit den Gründern – kein Callcenter, keine Zwischenstellen.<br><br>
+          Tobias Kabel &amp; Alexander Casper<br><br>
+          E-Mail: <a href="mailto:info@fixwerk-hamburg.de">info@fixwerk-hamburg.de</a><br>
+          Telefon: 040 / 000 000 00<br>
+          Hamburg</p>
+        </div>
+        <div class="card">
+          <h3>Einzugsgebiet</h3>
+          <p class="muted">Hamburg und Umland – insbesondere die Kreise Pinneberg, Segeberg, Stormarn, Herzogtum Lauenburg, Harburg, Stade und Lüneburg.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="grid grid-3">
+      <div><h4>FIXWERK Hamburg</h4><p>Systemsanierung für Kapitalanleger.<br>Komplettsanierung zum Festpreis<br>im Raum Hamburg.</p></div>
+      <div><h4>Navigation</h4><a href="leistungen.html">Leistungen &amp; Preise</a><a href="kalkulator.html">Kalkulator</a><a href="referenzen.html">Beispielrechnungen</a><a href="kontakt.html">Kontakt</a></div>
+      <div><h4>Kontakt</h4><p>Tobias Kabel &amp; Alexander Casper<br><a href="mailto:info@fixwerk-hamburg.de">info@fixwerk-hamburg.de</a>Hamburg</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 FIXWERK Hamburg · Alle Preisangaben sind unverbindliche Richtwerte. Verbindliche Festpreise nach Besichtigung. · Impressum · Datenschutz</div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script>
+document.getElementById("kontaktform").addEventListener("submit", (e) => {
+  e.preventDefault();
+  document.getElementById("kontakt-ok").style.display = "block";
+  e.target.querySelector("button[type=submit]").disabled = true;
+});
+</script>
+</body>
+</html>

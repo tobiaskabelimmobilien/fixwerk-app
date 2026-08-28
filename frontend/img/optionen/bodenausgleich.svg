@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#f5f6f7"/>
+<rect x="0" y="0" width="400" height="256" fill="#eef0ee"/><rect x="0" y="182" width="400" height="74" fill="#9aa0a8"/><path d="M0 180 Q120 140 220 172 T400 162 L400 256 L0 256 Z" fill="#b8bdc4"/><g transform="translate(150,90) rotate(14)"><rect x="0" y="0" width="120" height="10" rx="5" fill="#6b7078"/><rect x="52" y="-40" width="9" height="44" fill="#b98a2f"/></g>
+<rect x="12" y="12" width="76" height="26" rx="13" fill="#0e5a4a"/><text x="50.0" y="30" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#fff">12 €/m²</text>
+<rect x="0" y="256" width="400" height="44" fill="#16181d"/>
+<text x="200.0" y="276" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#fff">Bodenausgleich mit Nivelliermasse</text>
+<text x="200.0" y="292" text-anchor="middle" font-family="Arial" font-size="9" fill="#a5a9b1">Beispiel-Illustration · wird durch eigenes Baustellenfoto ersetzt</text>
+</svg>

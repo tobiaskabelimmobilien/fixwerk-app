@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#f5f6f7"/>
+<rect x="0" y="40" width="400" height="200" fill="#e7f0ee"/><rect x="150" y="40" width="100" height="200" fill="#d6d9dd"/><path d="M150 40 h100 v70 l-30 20 30 24 -26 18 26 22 v46 h-100 z" fill="#f5f6f7"/><path d="M150 110 l70 -8 M150 158 l64 10 M150 196 l58 -6" stroke="#9aa0a7" stroke-width="3"/><rect x="90" y="218" width="60" height="26" rx="4" fill="#8a8f96"/><path d="M96 218 l10 -12 14 8 12 -10 12 12" stroke="#6b7078" stroke-width="4" fill="none"/><text x="200" y="66" text-anchor="middle" font-family="Arial" font-size="11" fill="#6b7078">nichttragende Wand</text>
+<rect x="12" y="12" width="92" height="26" rx="13" fill="#0e5a4a"/><text x="58.0" y="30" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#fff">Grundriss</text>
+<rect x="0" y="256" width="400" height="44" fill="#16181d"/>
+<text x="200.0" y="276" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#fff">Nichttragende Wand entfernen</text>
+<text x="200.0" y="292" text-anchor="middle" font-family="Arial" font-size="9" fill="#a5a9b1">Beispiel-Illustration · wird durch eigenes Baustellenfoto ersetzt</text>
+</svg>

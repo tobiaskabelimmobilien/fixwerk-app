@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<rect width="400" height="300" fill="#f5f6f7"/>
+<rect x="0" y="0" width="400" height="256" fill="#eef0ee"/><circle cx="60" cy="172" r="8" fill="#9aa0a8"/><circle cx="84" cy="162" r="11" fill="#9aa0a8"/><circle cx="108" cy="152" r="14" fill="#9aa0a8"/><circle cx="132" cy="172" r="8" fill="#9aa0a8"/><circle cx="156" cy="162" r="11" fill="#9aa0a8"/><circle cx="180" cy="152" r="14" fill="#9aa0a8"/><path d="M110 150 L290 150 L272 236 L128 236 Z" fill="#b98a2f" stroke="#16181d" stroke-width="3"/><line x1="128" y1="164" x2="272" y2="164" stroke="#00000030" stroke-width="3"/><rect x="150" y="124" width="40" height="18" fill="#9aa0a8"/><rect x="205" y="116" width="46" height="26" fill="#b8bdc4"/>
+<rect x="12" y="12" width="76" height="26" rx="13" fill="#0e5a4a"/><text x="50.0" y="30" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#fff">25 €/m²</text>
+<rect x="0" y="256" width="400" height="44" fill="#16181d"/>
+<text x="200.0" y="276" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#fff">Entkernung &amp; Entsorgung</text>
+<text x="200.0" y="292" text-anchor="middle" font-family="Arial" font-size="9" fill="#a5a9b1">Beispiel-Illustration · wird durch eigenes Baustellenfoto ersetzt</text>
+</svg>

@@ -1,0 +1,6 @@
+node_modules/
+.env
+.DS_Store
+frontend/vorschau.html
+frontend/build_vorschau.py
+frontend/gen_option_bilder.py

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanierungskalkulator – FIXWERK Hamburg</title>
+  <meta name="description" content="Kalkulieren Sie die Sanierungskosten Ihres Objekts – Raum für Raum oder per Grundriss-Upload. Auf Basis fester Standardpreise.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">FIX<span>WERK</span><small>Hamburg · Systemsanierung</small></a>
+    <button class="nav-toggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+    <nav class="main-nav">
+      <a href="index.html">Start</a>
+      <a href="leistungen.html">Leistungen &amp; Preise</a>
+      <a href="referenzen.html">Beispielrechnungen</a>
+      <a href="kontakt.html">Kontakt</a>
+      <a href="kalkulator.html" class="nav-cta active">Kalkulator</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section" style="padding-top:48px">
+  <div class="container calc-wrap">
+
+    <div class="section-head no-print" style="margin-bottom:32px">
+      <p class="eyebrow">Sanierungskalkulator</p>
+      <h1 style="font-size:clamp(1.7rem,4vw,2.4rem)">Was kostet die Sanierung Ihres Objekts?</h1>
+      <p class="lead" style="font-size:1.05rem">Grobe Schätzung auf Basis unserer festen Standardpreise – alle Preise inkl. Arbeitszeit und Material. In wenigen Minuten, ohne Anmeldung.</p>
+      <div class="email-promise" style="margin-top:22px">Sie erhalten Ihren Kostenvoranschlag innerhalb weniger Minuten per E-Mail.<span class="sub">Daten eingeben → Kontaktdaten hinterlassen → Kostenvoranschlag im Postfach.</span></div>
+    </div>
+
+    <div class="calc-progress no-print" id="progress">
+      <div class="p-step" data-step="1">1 · Eingabe</div>
+      <div class="p-step" data-step="2">2 · Räume</div>
+      <div class="p-step" data-step="3">3 · Außen</div>
+      <div class="p-step" data-step="4">4 · Kontakt &amp; Ergebnis</div>
+    </div>
+
+    <!-- Schritt 1: Eingabeweg -->
+    <div class="calc-panel" id="panel-1">
+      <h2 style="margin-bottom:8px">Wie möchten Sie Ihr Objekt erfassen?</h2>
+      <p class="muted" style="margin-bottom:24px">Beide Wege führen zur selben Raumübersicht – dort können Sie alles nachjustieren.</p>
+      <div class="choice-grid">
+        <button class="choice-tile" data-weg="a">
+          <h3>Räume manuell anlegen</h3>
+          <p>Sie legen Raum für Raum an (Typ, Fläche) und wählen die Ausstattung aus unseren festen Optionen. Volle Kontrolle, präziseste Schätzung.</p>
+        </button>
+        <button class="choice-tile" data-weg="b">
+          <h3>Grundriss hochladen (KI-Assistent)</h3>
+          <p>Sie laden einen Grundriss hoch und beschreiben Ihre Wünsche. Unser Assistent liest den Grundriss aus und fragt gezielt nach, was fehlt.</p>
+        </button>
+      </div>
+
+      <!-- Weg B: Upload + Beschreibung -->
+      <div id="wegb-area" style="display:none; margin-top:28px">
+        <div class="upload-zone" id="plan-drop">
+          <div class="up-icon">▤</div>
+          <p><strong>Grundriss hierher ziehen</strong> oder klicken zum Auswählen<br>Bild (JPG, PNG) oder PDF</p>
+          <input type="file" id="plan-file" accept=".jpg,.jpeg,.png,.pdf,image/*,application/pdf" hidden>
+        </div>
+        <div class="upload-preview" id="plan-preview"></div>
+        <div class="field" style="margin-top:18px">
+          <label>Beschreiben Sie die Räume und Ihre Wünsche in eigenen Worten</label>
+          <textarea id="plan-desc" rows="4" placeholder="Beispiel: 3-Zimmer-Wohnung, ca. 75 m², Deckenhöhe 2,60 m. Überall Vinylboden verklebt. Bad komplett neu mit bodengleicher Dusche. Alle Fenster tauschen, 3-fach verglast. Elektrik komplett inkl. Leitungen."></textarea>
+        </div>
+        <button class="btn btn-primary" id="start-analyse" style="margin-top:16px">Grundriss analysieren</button>
+        <div class="ai-chat" id="ai-chat" style="display:none">
+          <div class="ai-chat-head"><span class="ai-dot"></span> FIXWERK Sanierungsassistent</div>
+          <div class="ai-chat-body" id="chat-body"></div>
+          <div class="ai-chat-input" id="chat-input-row" style="display:none">
+            <input type="text" id="chat-input" placeholder="Antwort eingeben …">
+            <button class="btn btn-primary btn-sm" id="chat-send">Senden</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-nav">
+        <span></span>
+        <button class="btn btn-primary" id="to-step-2" style="display:none">Weiter</button>
+      </div>
+    </div>
+
+    <!-- Schritt 2: Räume -->
+    <div class="calc-panel" id="panel-2">
+      <h2 style="margin-bottom:8px">Räume &amp; Ausstattung</h2>
+      <p class="muted" style="margin-bottom:24px">Klappen Sie jeden Raum auf und wählen Sie aus den festen Optionen. Vorausgewählt ist unsere Stillinie <strong>Nordisch Hell</strong> – helle Eichenholzoptik, weiße Türen, hellgraue Badfliesen.</p>
+      <div class="room-list" id="room-list"></div>
+      <div class="add-room-bar" id="add-room-bar"></div>
+
+      <div class="card" style="margin-top:26px">
+        <h3 style="font-size:1rem">Objektweite Optionen</h3>
+        <div class="opt-group">
+          <div class="opt-label"><span>Neuer Sicherungskasten (einmalig pro Objekt)</span><span class="hint" id="sk-preis"></span></div>
+          <div class="opt-pills" id="sk-pills"></div>
+        </div>
+        <div class="opt-group">
+          <div class="opt-label"><span>Entkernung &amp; Entsorgung (vor Sanierungsbeginn)</span><span class="hint" id="ek-preis"></span></div>
+          <div class="opt-pills" id="ek-pills"></div>
+        </div>
+        <div class="opt-group">
+          <div class="opt-label"><span>Haustür</span><span class="hint" id="wt-preis"></span></div>
+          <div class="opt-pills" id="wt-pills"></div>
+        </div>
+        <div class="opt-group" style="margin-bottom:0">
+          <div class="opt-label"><span>Grundrissänderungen (nur nichttragende Wände)</span><span class="hint">Offene Grundrisse vermieten sich besser – tragende Wände nur nach Statik-Prüfung, bewusst nicht im Standard</span></div>
+          <div class="field-row" style="margin-top:8px">
+            <div class="field" style="max-width:280px"><label>Wände entfernen (Anzahl) · <span id="gr-wand-preis"></span></label><input type="number" min="0" value="0" id="gr-wand"></div>
+            <div class="field" style="max-width:280px"><label>Türöffnungen herstellen (Anzahl) · <span id="gr-db-preis"></span></label><input type="number" min="0" value="0" id="gr-durchbruch"></div>
+          </div>
+          <p class="small muted" style="margin:6px 0 0">Inkl. Schutt &amp; Entsorgung bzw. Sturz &amp; verputzter Laibung. Türblatt und Zarge für neue Öffnungen wählen Sie über die Kategorie „Innentüren“ des jeweiligen Raums.</p>
+        </div>
+      </div>
+
+      <div class="calc-nav">
+        <button class="btn btn-outline" data-back="1">Zurück</button>
+        <button class="btn btn-primary" id="to-step-3">Weiter</button>
+      </div>
+    </div>
+
+    <!-- Schritt 3: Außenbereich -->
+    <div class="calc-panel" id="panel-3">
+      <h2 style="margin-bottom:8px">Außenbereich (optional)</h2>
+      <p class="muted" style="margin-bottom:24px">Garten, Hof oder Terrasse? Wir setzen Außenbereiche instand – gepflegt und ordentlich, keine Gartengestaltung. Laden Sie Fotos hoch, und unser Assistent schätzt den Zustand grob ein.</p>
+
+      <div class="opt-pills" id="aussen-toggle" style="margin-bottom:22px"></div>
+
+      <div id="aussen-detail" style="display:none">
+        <div class="upload-zone" id="foto-drop">
+          <div class="up-icon">📷</div>
+          <p><strong>Fotos vom Außenbereich hierher ziehen</strong> oder klicken (optional)</p>
+          <input type="file" id="foto-file" accept="image/*" multiple hidden>
+        </div>
+        <div class="upload-preview" id="foto-preview"></div>
+        <div id="foto-assessment"></div>
+        <div class="field-row" style="margin-top:18px">
+          <div class="field" style="max-width:220px">
+            <label>Fläche Außenbereich (ca. m²)</label>
+            <input type="number" id="aussen-qm" min="1" placeholder="z. B. 120">
+          </div>
+        </div>
+        <div class="opt-group">
+          <div class="opt-label"><span>Umfang der Instandsetzung</span><span class="hint">grobe Schätzung, ohne Detailplanung</span></div>
+          <div class="opt-pills" id="aussen-stufe"></div>
+        </div>
+      </div>
+
+      <div class="calc-nav">
+        <button class="btn btn-outline" data-back="2">Zurück</button>
+        <button class="btn btn-primary" id="to-step-4">Berechnung anzeigen</button>
+      </div>
+    </div>
+
+    <!-- Schritt 4: Kontakt & Ergebnis -->
+    <div class="calc-panel" id="panel-4">
+
+      <!-- Kontakt-Schranke: erscheint vor dem Gesamtpreis -->
+      <div class="kontakt-gate no-print" id="kontakt-gate">
+        <div class="email-promise xl">Sie erhalten Ihren Kostenvoranschlag<br>innerhalb weniger Minuten per E-Mail.<span class="sub">Ihre Kalkulation ist fertig – geben Sie kurz Ihre Kontaktdaten ein, dann zeigen wir den Gesamtpreis an und senden Ihnen den Kostenvoranschlag zu.</span></div>
+        <div class="card">
+          <form id="kontakt-form">
+            <div class="field-row">
+              <div class="field"><label>Name *</label><input type="text" required id="kg-name"></div>
+              <div class="field"><label>Firma</label><input type="text" id="kg-firma"></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>E-Mail *</label><input type="email" required id="kg-email"></div>
+              <div class="field"><label>Telefon</label><input type="tel" id="kg-tel"></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:16px;width:100%">Gesamtpreis anzeigen &amp; Kostenvoranschlag per E-Mail erhalten</button>
+            <p class="small muted" style="margin-top:12px;text-align:center">Kostenlos und unverbindlich. Ihre Daten nutzen wir ausschließlich für den Kostenvoranschlag und Rückfragen dazu.</p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Ergebnis: wird erst nach Eingabe der Kontaktdaten angezeigt -->
+      <div id="result-final" style="display:none">
+      <div class="print-only" style="margin-bottom:20px">
+        <h2>FIXWERK Hamburg – Sanierungskalkulation</h2>
+        <p class="small muted">Erstellt am <span id="print-date"></span> · Unverbindliche Schätzung auf Basis fester Standardpreise</p>
+      </div>
+      <div id="result-area"></div>
+      <div class="disclaimer"><strong>Unverbindliche Schätzung:</strong> Diese Berechnung basiert auf unseren festen Standardpreisen und Ihren Angaben. Sie ersetzt keine Besichtigung. Ihr persönliches, verbindliches Festpreisangebot erhalten Sie nach einem Vor-Ort-Termin.</div>
+      <div class="result-actions no-print">
+        <button class="btn btn-primary" id="btn-anfrage">Als Anfrage absenden</button>
+        <button class="btn btn-outline" id="btn-pdf">Als PDF herunterladen</button>
+        <button class="btn btn-ghost" data-back="2">Angaben ändern</button>
+      </div>
+      <div id="anfrage-ok"></div>
+      </div><!-- /result-final -->
+    </div>
+
+  </div>
+</section>
+
+<!-- Anfrage-Modal -->
+<div class="modal-back" id="modal-anfrage">
+  <div class="modal">
+    <button class="close-x" id="modal-close">×</button>
+    <h3>Berechnung als Anfrage senden</h3>
+    <p class="muted small" style="margin-bottom:16px">Wir erhalten Ihre komplette Kalkulation und melden uns innerhalb eines Werktags.</p>
+    <form id="anfrage-form">
+      <div class="field-row">
+        <div class="field"><label>Name *</label><input type="text" required id="af-name"></div>
+        <div class="field"><label>Firma</label><input type="text" id="af-firma"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>E-Mail *</label><input type="email" required id="af-email"></div>
+        <div class="field"><label>Telefon</label><input type="tel" id="af-tel"></div>
+      </div>
+      <div class="field"><label>Objektadresse / Anmerkungen</label><textarea rows="3" id="af-notiz"></textarea></div>
+      <div class="field">
+        <label>Fotos der Baustelle * <span class="muted" style="font-weight:400">(mind. 2, gern 3–6 Fotos)</span></label>
+        <label class="foto-drop" for="af-fotos" id="af-foto-drop">
+          <span class="foto-drop-icon">📷</span>
+          <span><strong>Fotos auswählen oder direkt aufnehmen</strong><br>
+          <span class="small muted">Am besten: jeder Raum einmal, dazu Bad und auffällige Schäden. Handyfotos reichen völlig – so bekommen wir vorab einen ehrlichen Eindruck Ihrer Baustelle.</span></span>
+        </label>
+        <input type="file" id="af-fotos" accept="image/*" multiple style="display:none">
+        <div class="foto-preview" id="af-foto-preview"></div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="margin-top:16px;width:100%">Anfrage absenden</button>
+    </form>
+  </div>
+</div>
+
+<footer class="site-footer no-print">
+  <div class="container">
+    <div class="grid grid-3">
+      <div><h4>FIXWERK Hamburg</h4><p>Systemsanierung für Kapitalanleger.<br>Komplettsanierung zum Festpreis<br>im Raum Hamburg.</p></div>
+      <div><h4>Navigation</h4><a href="leistungen.html">Leistungen &amp; Preise</a><a href="kalkulator.html">Kalkulator</a><a href="referenzen.html">Beispielrechnungen</a><a href="kontakt.html">Kontakt</a></div>
+      <div><h4>Kontakt</h4><p>Tobias Kabel &amp; Alexander Casper<br><a href="mailto:info@fixwerk-hamburg.de">info@fixwerk-hamburg.de</a>Hamburg</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 FIXWERK Hamburg · Alle Preisangaben sind unverbindliche Richtwerte. Verbindliche Festpreise nach Besichtigung. · Impressum · Datenschutz</div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/preise.js"></script>
+<script src="js/site.js"></script>
+<script src="js/kalkulator.js"></script>
+</body>
+</html>

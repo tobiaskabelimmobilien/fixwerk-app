@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" role="img" aria-label="Illustration der FIXWERK-Gründer Tobias Kabel und Alexander Casper in Holzfällerhemden, Rücken an Rücken">
+  <defs>
+    <!-- Flanell rot/schwarz (Tobias) -->
+    <pattern id="flanellRot" width="46" height="46" patternUnits="userSpaceOnUse">
+      <rect width="46" height="46" fill="#a8342c"/>
+      <rect x="0" y="0" width="23" height="23" fill="#8f2b24"/>
+      <rect x="23" y="23" width="23" height="23" fill="#8f2b24"/>
+      <rect x="18" y="0" width="10" height="46" fill="#3a221f" opacity="0.55"/>
+      <rect x="0" y="18" width="46" height="10" fill="#3a221f" opacity="0.55"/>
+      <rect x="21.5" y="0" width="3" height="46" fill="#e8d9b8" opacity="0.5"/>
+      <rect x="0" y="21.5" width="46" height="3" fill="#e8d9b8" opacity="0.5"/>
+    </pattern>
+    <!-- Flanell petrol/navy (Alex) -->
+    <pattern id="flanellPetrol" width="46" height="46" patternUnits="userSpaceOnUse">
+      <rect width="46" height="46" fill="#0e5a4a"/>
+      <rect x="0" y="0" width="23" height="23" fill="#0b4a3d"/>
+      <rect x="23" y="23" width="23" height="23" fill="#0b4a3d"/>
+      <rect x="18" y="0" width="10" height="46" fill="#122733" opacity="0.6"/>
+      <rect x="0" y="18" width="46" height="10" fill="#122733" opacity="0.6"/>
+      <rect x="21.5" y="0" width="3" height="46" fill="#e8d9b8" opacity="0.45"/>
+      <rect x="0" y="21.5" width="46" height="3" fill="#e8d9b8" opacity="0.45"/>
+    </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f1ea"/>
+      <stop offset="1" stop-color="#e6e1d6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hintergrund -->
+  <rect width="800" height="620" fill="url(#bg)"/>
+  <!-- angedeutete Baustellenwand -->
+  <g stroke="#d5cfc0" stroke-width="2">
+    <line x1="0" y1="150" x2="800" y2="150"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="450" x2="800" y2="450"/>
+    <line x1="130" y1="0" x2="130" y2="150"/><line x1="400" y1="0" x2="400" y2="150"/><line x1="670" y1="0" x2="670" y2="150"/>
+    <line x1="265" y1="150" x2="265" y2="300"/><line x1="535" y1="150" x2="535" y2="300"/>
+    <line x1="130" y1="300" x2="130" y2="450"/><line x1="400" y1="300" x2="400" y2="450"/><line x1="670" y1="300" x2="670" y2="450"/>
+  </g>
+  <circle cx="400" cy="330" r="255" fill="#0e5a4a" opacity="0.08"/>
+
+  <!-- ================= TOBIAS (links, Vollbart, rot-schwarzes Flanell) ================= -->
+  <g>
+    <!-- Torso, leicht nach links gedreht, Rücken an Rücken -->
+    <path d="M150 620 L155 470 Q160 388 232 366 L262 356 L330 356 Q392 380 397 458 L399 620 Z" fill="url(#flanellRot)"/>
+    <!-- Schulter-Schattierung -->
+    <path d="M150 620 L155 470 Q158 402 210 374 L196 620 Z" fill="#16181d" opacity="0.12"/>
+    <!-- Knopfleiste -->
+    <line x1="276" y1="402" x2="274" y2="620" stroke="#3a221f" stroke-width="4" opacity="0.6"/>
+    <circle cx="276" cy="430" r="4" fill="#e8d9b8"/><circle cx="275" cy="480" r="4" fill="#e8d9b8"/><circle cx="275" cy="530" r="4" fill="#e8d9b8"/><circle cx="274" cy="580" r="4" fill="#e8d9b8"/>
+    <!-- Brusttasche -->
+    <path d="M196 452 l52 6 l-4 46 l-52 -6 Z" fill="#8f2b24" stroke="#3a221f" stroke-width="3"/>
+    <!-- Kragen -->
+    <path d="M240 362 L276 402 L312 362 L296 348 L276 366 L256 348 Z" fill="#7a231d"/>
+    <!-- Hals -->
+    <rect x="256" y="322" width="40" height="44" rx="14" fill="#e0b08c"/>
+    <!-- Kopf -->
+    <g>
+      <ellipse cx="276" cy="252" rx="66" ry="76" fill="#e8bd97"/>
+      <!-- Vollbart (voll, kräftig) -->
+      <path d="M210 254 Q210 356 276 362 Q342 356 342 254 Q322 278 276 278 Q230 278 210 254 Z" fill="#4a352a"/>
+      <!-- Schnurrbart + Mund -->
+      <path d="M244 288 Q276 276 308 288 Q300 302 276 300 Q252 302 244 288 Z" fill="#3c2b21"/>
+      <path d="M260 308 Q276 318 292 308" stroke="#c99a74" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Haare -->
+      <path d="M208 244 Q202 168 276 164 Q350 168 344 244 Q340 196 276 192 Q212 196 208 244 Z" fill="#3c2b21"/>
+      <!-- Augenbrauen + Augen -->
+      <path d="M234 232 q14 -8 28 -2" stroke="#3c2b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M290 230 q14 -6 28 2" stroke="#3c2b21" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="250" cy="250" r="7" fill="#2b2018"/>
+      <circle cx="302" cy="250" r="7" fill="#2b2018"/>
+      <!-- Nase -->
+      <path d="M276 252 q-8 20 4 26" stroke="#c99a74" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- ================= ALEX (rechts, Brille, petrolfarbenes Flanell) ================= -->
+  <g>
+    <path d="M650 620 L645 470 Q640 388 568 366 L538 356 L470 356 Q408 380 403 458 L401 620 Z" fill="url(#flanellPetrol)"/>
+    <path d="M650 620 L645 470 Q642 402 590 374 L604 620 Z" fill="#16181d" opacity="0.14"/>
+    <!-- Knopfleiste -->
+    <line x1="524" y1="402" x2="526" y2="620" stroke="#122733" stroke-width="4" opacity="0.6"/>
+    <circle cx="524" cy="430" r="4" fill="#e8d9b8"/><circle cx="525" cy="480" r="4" fill="#e8d9b8"/><circle cx="525" cy="530" r="4" fill="#e8d9b8"/><circle cx="526" cy="580" r="4" fill="#e8d9b8"/>
+    <!-- Brusttasche -->
+    <path d="M552 458 l52 -6 l4 46 l-52 6 Z" fill="#0b4a3d" stroke="#122733" stroke-width="3"/>
+    <path d="M488 362 L524 402 L560 362 L544 348 L524 366 L504 348 Z" fill="#0b3d33"/>
+    <rect x="504" y="322" width="40" height="44" rx="14" fill="#e0b08c"/>
+    <g>
+      <ellipse cx="524" cy="252" rx="64" ry="74" fill="#eac49e"/>
+      <!-- kurzer Vollbart -->
+      <path d="M460 262 Q462 348 524 354 Q586 348 588 262 Q568 284 524 284 Q480 284 460 262 Z" fill="#57432f"/>
+      <!-- Schnurrbart + Mund -->
+      <path d="M494 292 Q524 282 554 292 Q546 306 524 304 Q502 306 494 292 Z" fill="#4a3826"/>
+      <path d="M508 312 Q524 322 540 312" stroke="#c99a74" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Haare kurz -->
+      <path d="M458 240 Q456 172 524 168 Q592 172 590 240 Q584 198 524 194 Q464 198 458 240 Z" fill="#4a3826"/>
+      <!-- Augenbrauen -->
+      <path d="M482 226 q14 -8 28 -2" stroke="#4a3826" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M538 224 q14 -6 28 2" stroke="#4a3826" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- Brille -->
+      <g stroke="#16181d" stroke-width="5" fill="none">
+        <rect x="474" y="234" width="44" height="34" rx="10"/>
+        <rect x="530" y="234" width="44" height="34" rx="10"/>
+        <line x1="518" y1="248" x2="530" y2="248"/>
+      </g>
+      <circle cx="496" cy="252" r="6.5" fill="#2b2018"/>
+      <circle cx="552" cy="252" r="6.5" fill="#2b2018"/>
+      <!-- Nase -->
+      <path d="M524 254 q-8 18 4 24" stroke="#c99a74" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Namensschilder -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">
+    <rect x="126" y="560" width="190" height="42" rx="8" fill="#16181d"/>
+    <text x="221" y="588" fill="#ffffff" font-size="22" font-weight="700">TOBIAS KABEL</text>
+    <rect x="484" y="560" width="230" height="42" rx="8" fill="#16181d"/>
+    <text x="599" y="588" fill="#ffffff" font-size="22" font-weight="700">ALEXANDER CASPER</text>
+  </g>
+
+  <!-- FIXWERK-Badge -->
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="300" y="30" width="200" height="46" rx="10" fill="#0e5a4a"/>
+    <text x="398" y="61" text-anchor="end" fill="#ffffff" font-size="24" font-weight="800">FIX</text>
+    <text x="398" y="61" text-anchor="start" fill="#9fd8c8" font-size="24" font-weight="800">WERK</text>
+  </g>
+</svg>
