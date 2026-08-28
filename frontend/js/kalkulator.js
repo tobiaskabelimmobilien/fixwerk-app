@@ -998,13 +998,23 @@ async function startChat(planFile, beschreibung) {
   const hints = demo.hints;
   if (!erkannt) erkannt = demo.erkannt;
   if (remoteHoehe && !hints.hoehe) hints.hoehe = remoteHoehe;
-  wegBData = { erkannt, hints, antworten: {} };
+  /* Hat die KI Fenster/Türen je Raum mitgeliefert? Dann entfallen die Pauschal-Rückfragen dazu. */
+  const fSumme = (r) => (r.fensterKlein ?? 0) + (r.fensterMittel ?? 0) + (r.fensterGross ?? 0) + (r.fensterBodentief ?? 0);
+  const fErkannt = (r) => [r.fensterKlein, r.fensterMittel, r.fensterGross, r.fensterBodentief].some(v => v != null);
+  const kiFenster = quelle === "ki" && erkannt.some(r => fErkannt(r) && fSumme(r) > 0);
+  const kiTueren = quelle === "ki" && erkannt.some(r => r.tueren != null);
+  wegBData = { erkannt, hints, antworten: {}, kiFenster, kiTueren };
 
   await aiSay(quelle === "ki"
-    ? `Ich habe Ihren Grundriss <strong>${fileName}</strong> mit KI-Unterstützung analysiert.${remoteHinweis ? ` <em>(${remoteHinweis})</em>` : ""}`
+    ? `Ich habe Ihren Grundriss <strong>${fileName}</strong> mit KI-Unterstützung analysiert – bei mehrseitigen PDFs Seite für Seite, Geschoss für Geschoss.${remoteHinweis ? ` <em>(${remoteHinweis})</em>` : ""}`
     : `Ich habe Ihren Grundriss <strong>${fileName}</strong> analysiert. <em>(Hinweis: In dieser Vorschau-Version ist die Grundriss-Erkennung simuliert – der Ablauf inklusive aller Rückfragen entspricht der späteren Live-Version.)</em>`, null, 1400);
   await aiSay(`Erkannt habe ich <strong>${erkannt.length} Räume</strong>:<br>` +
-    erkannt.map(r => `• ${RAUMTYPEN[r.typ].label} – ca. ${r.qm} m²`).join("<br>") +
+    erkannt.map(r => {
+      const zusatz = [];
+      if (fErkannt(r)) zusatz.push(`${fSumme(r)} Fenster`);
+      if (r.tueren != null) zusatz.push(`${r.tueren} Tür${r.tueren === 1 ? "" : "en"}`);
+      return `• ${r.etage ? `<strong>${r.etage}</strong> · ` : ""}${RAUMTYPEN[r.typ].label}${r.name && r.name.toLowerCase() !== RAUMTYPEN[r.typ].label.toLowerCase() ? ` („${r.name}")` : ""} – ca. ${r.qm} m²${zusatz.length ? ` · ${zusatz.join(", ")}` : ""}`;
+    }).join("<br>") +
     `<br><br>Ihre Beschreibung habe ich damit abgeglichen. Bevor ich eine Summe berechne, kläre ich alle offenen Punkte – ich unterstelle grundsätzlich keine Standardoptionen, ohne nachzufragen.`, null, 1600);
 
   buildQuestionQueue();
@@ -1089,7 +1099,8 @@ function buildQuestionQueue() {
     { label: "Fenster nicht erneuern", value: "" },
   ]);
   if (hints.fensterAnthrazit) A.fensterFarbe = "anthrazit";
-  q("fensterAnzahl", `Wie viele <strong>Fenster</strong> sollen insgesamt erneuert werden? (Aus dem Grundriss ist die Anzahl nicht sicher ablesbar.) Ich rechne zunächst mit der Standardgröße ca. 100 × 120 cm – die typischen Größen (klein, Standard, groß, bodentief) können Sie anschließend je Raum in der Übersicht anpassen.`, [
+  /* Fensteranzahl nur erfragen, wenn die KI sie nicht bereits aus dem Grundriss gezählt hat */
+  if (!wegBData.kiFenster) q("fensterAnzahl", `Wie viele <strong>Fenster</strong> sollen insgesamt erneuert werden? (Aus dem Grundriss ist die Anzahl nicht sicher ablesbar.) Ich rechne zunächst mit der Standardgröße ca. 100 × 120 cm – die typischen Größen (klein, Standard, groß, bodentief) können Sie anschließend je Raum in der Übersicht anpassen.`, [
     { label: "5", value: "5" }, { label: "6", value: "6" }, { label: "7", value: "7" },
   ], true);
 
@@ -1196,6 +1207,16 @@ async function finishChat() {
   erkannt.forEach(e => {
     const r = newRoom(e.typ, e.qm);
     r.hoehe = hoehe;
+    /* Vom Grundriss erkannte Details übernehmen (Name/Etage, Fenster je Größe, Türen) */
+    if (e.name && e.name.toLowerCase() !== RAUMTYPEN[e.typ].label.toLowerCase()) r.name = e.name + (e.etage ? ` (${e.etage})` : "");
+    else if (e.etage) r.name = `${RAUMTYPEN[e.typ].label} (${e.etage})`;
+    if ([e.fensterKlein, e.fensterMittel, e.fensterGross, e.fensterBodentief].some(v => v != null)) {
+      r.fensterKlein = e.fensterKlein || 0;
+      r.fensterMittel = e.fensterMittel || 0;
+      r.fensterGross = e.fensterGross || 0;
+      r.fensterBodentief = e.fensterBodentief || 0;
+    }
+    if (e.tueren != null) r.tuerAnzahl = e.tueren;
     const nass = RAUMTYPEN[e.typ].nass;
     if (!nass) {
       r.boden = A[`boden_${e.typ}`] || null;
@@ -1229,10 +1250,10 @@ async function finishChat() {
 
   state.entkernung = A.entkernung === "1";
 
-  /* Fensteranzahl proportional zur Raumgröße auf die Räume verteilen –
-     als Standardgröße (ca. 100 × 120 cm); Größen je Raum in der Übersicht anpassbar */
+  /* Fallback ohne KI-Fensterzählung: angegebene Gesamtanzahl proportional zur
+     Raumgröße verteilen – als Standardgröße (ca. 100 × 120 cm); je Raum anpassbar */
   const gesamtFenster = parseInt(A.fensterAnzahl) || 0;
-  if (A.fensterArt !== "" && gesamtFenster > 0) {
+  if (!wegBData.kiFenster && A.fensterArt !== "" && gesamtFenster > 0) {
     const wohn = state.rooms.filter(r => r.typ !== "flur");
     const qmSumme = wohn.reduce((a, r) => a + r.qm, 0);
     let vergeben = 0;

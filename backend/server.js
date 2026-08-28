@@ -105,18 +105,27 @@ app.post("/api/analyze", upload.single("grundriss"), async (req, res) => {
   }
 
   try {
-    const system = `Du bist ein Bausachverständiger und analysierst Wohnungs-Grundrisse für eine Sanierungskalkulation.
+    const system = `Du bist ein Bausachverständiger und analysierst Grundrisse (Wohnungen und Häuser) für eine Sanierungskalkulation.
+Arbeite gründlich und systematisch:
+1. Gehe bei mehrseitigen PDFs JEDE Seite einzeln durch. Jede Seite zeigt typischerweise ein Geschoss (z. B. Kellergeschoss, Erdgeschoss, 1. Obergeschoss, Dachgeschoss). KEINE Seite und KEIN Geschoss auslassen.
+2. Erfasse auf jeder Seite JEDEN beschrifteten Raum einzeln – auch kleine Räume wie WC, Abstellraum, Diele, Heizungsraum.
+3. Zähle je Raum die Fenster anhand der Fenstersymbole in den Außenwänden (Unterbrechungen der Wandschraffur mit dünnen Linien) und ordne sie nach der ablesbaren Breite in Größenklassen ein.
+4. Zähle je Raum die Innentüren anhand der Türsymbole (Viertelkreis-Schwenkbogen). Die Wohnungs-/Hauseingangstür NICHT mitzählen.
+
 Antworte AUSSCHLIESSLICH mit einem JSON-Objekt, ohne Erklärtext, in exakt diesem Format:
 {
-  "erkannt": [{"typ": "<raumtyp>", "qm": <zahl>}, ...],
+  "erkannt": [{"typ": "<raumtyp>", "name": "<originalbezeichnung aus dem plan>", "etage": "<z. B. KG, EG, 1. OG, 2. OG, DG – oder null>", "qm": <zahl>, "fensterKlein": <anzahl|null>, "fensterMittel": <anzahl|null>, "fensterGross": <anzahl|null>, "fensterBodentief": <anzahl|null>, "tueren": <anzahl|null>}, ...],
   "hoehe": <deckenhoehe in metern als zahl, oder null wenn nicht ablesbar>,
-  "anmerkung": "<max 2 kurze sätze zu unsicherheiten, auf deutsch>"
+  "anmerkung": "<max 3 kurze sätze auf deutsch: was sicher ablesbar war und was geschätzt/nicht erkennbar ist>"
 }
 Regeln:
-- "typ" MUSS einer dieser Werte sein: ${RAUMTYPEN.join(", ")}. Ordne jeden Raum dem passendsten Typ zu (z. B. WC/Duschbad → bad oder gaestewc, Abstellraum/Balkon → sonstig nur wenn beheizter Innenraum, sonst weglassen).
-- "qm" ist die Wohnfläche des Raums. Nutze eingetragene Flächenangaben; fehlen sie, schätze anhand von Maßketten oder Maßstab und runde auf 0,5 m².
-- Balkone, Terrassen und nicht beheizte Flächen NICHT aufnehmen.
-- Rate nicht ins Blaue: Wenn das Bild kein Grundriss ist oder nichts erkennbar ist, gib {"erkannt": [], "hoehe": null, "anmerkung": "..."} zurück.`;
+- "typ" MUSS einer dieser Werte sein: ${RAUMTYPEN.join(", ")}. Ordne jeden Raum dem passendsten Typ zu (z. B. Wohnen/Essen → wohnzimmer, Diele → flur, WC/Duschbad → bad oder gaestewc, Heizungs-/Abstellraum → keller oder sonstig).
+- "name" ist die Beschriftung aus dem Plan (z. B. "Wohnen/Essen", "Kind 1"), damit der Eigentümer die Räume wiedererkennt.
+- "qm" ist die Fläche des Raums. Nutze eingetragene Flächenangaben (auch aus Wohnflächenberechnungs-Tabellen); fehlen sie, schätze anhand von Maßketten oder Maßstab und runde auf 0,5 m².
+- Fenstergrößenklassen nach Breite: fensterKlein ≈ bis 70 cm, fensterMittel ≈ 70–110 cm, fensterGross ≈ über 110 cm, fensterBodentief = raumhohe Fenster und Balkon-/Terrassentüren. Ist die Breite nicht ablesbar, zähle das Fenster als fensterMittel.
+- Sind Fenster oder Türen in einem Raum NICHT erkennbar (z. B. reine Flächentabelle ohne Zeichnung), setze die betreffenden Felder auf null – NICHT auf 0 und NICHT raten.
+- Balkone, Terrassen und Außenflächen NICHT als Räume aufnehmen.
+- Wenn die Datei kein Grundriss ist oder nichts erkennbar ist, gib {"erkannt": [], "hoehe": null, "anmerkung": "..."} zurück.`;
 
     const blocks = [fileToBlock(req.file)];
     blocks.push({
@@ -124,10 +133,25 @@ Regeln:
       text: `Analysiere diesen Grundriss.${beschreibung ? ` Zusätzliche Beschreibung des Eigentümers (kann Deckenhöhe o. Ä. enthalten): "${beschreibung}"` : ""}`,
     });
 
-    const out = parseJson(await callClaude(system, blocks));
+    const out = parseJson(await callClaude(system, blocks, 4000));
+    /* Anzahl-Felder absichern: ganze Zahl 0–20 oder null (= nicht erkennbar) */
+    const anzahl = (v) => {
+      const n = Number(v);
+      return Number.isFinite(n) && n >= 0 ? Math.min(20, Math.round(n)) : null;
+    };
     const erkannt = (Array.isArray(out.erkannt) ? out.erkannt : [])
       .filter((r) => RAUMTYPEN.includes(r.typ) && Number(r.qm) > 0)
-      .map((r) => ({ typ: r.typ, qm: Math.round(Number(r.qm) * 2) / 2 }));
+      .map((r) => ({
+        typ: r.typ,
+        name: typeof r.name === "string" ? r.name.slice(0, 60) : "",
+        etage: typeof r.etage === "string" ? r.etage.slice(0, 20) : null,
+        qm: Math.round(Number(r.qm) * 2) / 2,
+        fensterKlein: anzahl(r.fensterKlein),
+        fensterMittel: anzahl(r.fensterMittel),
+        fensterGross: anzahl(r.fensterGross),
+        fensterBodentief: anzahl(r.fensterBodentief),
+        tueren: anzahl(r.tueren),
+      }));
 
     if (!erkannt.length) {
       return res.json({ quelle: "ki", erkannt: [], hoehe: null, hinweis: out.anmerkung || "Auf der Datei konnte kein Grundriss erkannt werden." });
